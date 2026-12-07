@@ -1,4 +1,4 @@
-# de-w1-&lt;ID&gt; — Həftə 1 fərdi tapşırıq
+# de-w1-M2026201206 — Həftə 1 fərdi tapşırıq
 
 Python ilə Data Mühəndisliyi · AzTU · Magistratura
 Mövzu: **mühit, formatlar və böyük fayllar**

@@ -31,11 +31,15 @@ python ..\..\gen_w1.py <ID>   # gen_w1.py müəllimin verdiyi fayldır
 cd ..
 ```
 
-və ya repo kökündən:
+`gen_w1.py` başqa yerdədirsə, tam yolu verin:
 
 ```powershell
-python ..\gen_w1.py <ID>      # data/ qovluğunda işlədin
+cd data
+python "D:\Lectures\SQL\Tapşırıq\gen_w1.py" <ID>
+cd ..
 ```
+
+Generator faylı işə saldığınız qovluğa yazır — ona görə `data/` içində işlədin.
 
 ## İşə salma
 

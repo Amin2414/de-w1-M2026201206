@@ -25,6 +25,3 @@ Tapşırıq hazırlanarkən süni intellekt alətindən istifadə olunub. Qaydal
 - `store` sütunundakı vergülün CSV-də dırnaqla saxlanması;
 - üç metodun nəticələrinin niyə eyni çıxdığı;
 - Parquet-in sütun seçimi sayəsində `amount` sorğusunu niyə sürətli apardığı.
-
-Şifahi müdafiədə göstərilən istənilən kiçik dəyişikliyi yerində edib nəticəni
-izah edə bilərəm.

@@ -11,8 +11,10 @@ nəticələri və tələbə **ID-si** görünməlidir.
    ```
 2. Sübut sətrini çap edin:
    ```powershell
-   .\scripts\proof.ps1 -Id <ID>
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\proof.ps1 -Id M2026201206
    ```
+   (`ExecutionPolicy` xətası versə, `-ExecutionPolicy Bypass` məhz buna görədir.)
+   Eyni çıxışın mətni `screenshots/proof_output.txt` faylında da saxlanılıb.
 3. Eyni pəncərədə müvafiq əmri işə salın və nəticə ilə birlikdə ekran görüntüsü götürün.
 
 ## Tövsiyə olunan görüntülər

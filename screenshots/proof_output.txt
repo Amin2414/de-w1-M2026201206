@@ -1,0 +1,19 @@
+﻿================ PROOF ================
+whoami : enleul001\amin
+date   : 2026-12-07 11:09:32 +04:00
+ID     : M2026201206
+python : Python 3.12.10
+---------------- pip list ----------------
+Package         Version
+--------------- -------
+duckdb          2.0.1
+numpy           2.5.5
+pandas          3.1.2
+pip             26.3
+psutil          7.2.2
+pyarrow         26.0.1
+python-dateutil 4.0.0
+tzdata          2026.6
+=======================================
+
+Save a screenshot of this window into the screenshots/ folder.

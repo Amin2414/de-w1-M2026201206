@@ -1,0 +1,191 @@
+{
+  "rows": 950314,
+  "repeat": 3,
+  "csv": {
+    "format": "csv",
+    "file_mb": 38.98,
+    "write": null,
+    "read_full": {
+      "mean_s": 0.042,
+      "min_s": 0.041,
+      "samples_s": [
+        0.041,
+        0.044,
+        0.041
+      ]
+    },
+    "read_amount": {
+      "mean_s": 0.097,
+      "min_s": 0.097,
+      "samples_s": [
+        0.097,
+        0.097,
+        0.098
+      ]
+    },
+    "note": "input format; column pruning is not possible without parsing"
+  },
+  "formats": [
+    {
+      "format": "jsonl",
+      "file_mb": 92.0,
+      "write": {
+        "mean_s": 3.512,
+        "min_s": 3.487,
+        "samples_s": [
+          3.55,
+          3.499,
+          3.487
+        ]
+      },
+      "read_full": {
+        "mean_s": 1.779,
+        "min_s": 1.767,
+        "samples_s": [
+          1.791,
+          1.78,
+          1.767
+        ]
+      },
+      "read_amount": {
+        "mean_s": 1.682,
+        "min_s": 1.67,
+        "samples_s": [
+          1.701,
+          1.675,
+          1.67
+        ]
+      },
+      "note": "line-oriented; every field is parsed even when only amount is needed"
+    },
+    {
+      "format": "parquet-snappy",
+      "file_mb": 7.3,
+      "write": {
+        "mean_s": 0.182,
+        "min_s": 0.175,
+        "samples_s": [
+          0.192,
+          0.179,
+          0.175
+        ]
+      },
+      "read_full": {
+        "mean_s": 0.125,
+        "min_s": 0.033,
+        "samples_s": [
+          0.308,
+          0.033,
+          0.035
+        ]
+      },
+      "read_amount": {
+        "mean_s": 0.004,
+        "min_s": 0.003,
+        "samples_s": [
+          0.004,
+          0.003,
+          0.004
+        ]
+      },
+      "note": "columnar; only the amount column is read for the amount query",
+      "metadata": {
+        "num_row_groups": 1,
+        "num_rows": 950314,
+        "created_by": "parquet-cpp-arrow version 26.0.1",
+        "columns": {
+          "id": {
+            "compression": "SNAPPY",
+            "min": 1,
+            "max": 950314
+          },
+          "category": {
+            "compression": "SNAPPY",
+            "min": "aptek",
+            "max": "ərzaq"
+          },
+          "store": {
+            "compression": "SNAPPY",
+            "min": "Bakı, Nərimanov",
+            "max": "Şəki"
+          },
+          "amount": {
+            "compression": "SNAPPY",
+            "min": 0.18,
+            "max": 2180.03
+          },
+          "sold_at": {
+            "compression": "SNAPPY",
+            "min": "2026-01-01",
+            "max": "2026-11-28"
+          }
+        }
+      }
+    },
+    {
+      "format": "parquet-zstd",
+      "file_mb": 4.5,
+      "write": {
+        "mean_s": 0.194,
+        "min_s": 0.189,
+        "samples_s": [
+          0.203,
+          0.189,
+          0.192
+        ]
+      },
+      "read_full": {
+        "mean_s": 0.04,
+        "min_s": 0.035,
+        "samples_s": [
+          0.049,
+          0.035,
+          0.035
+        ]
+      },
+      "read_amount": {
+        "mean_s": 0.005,
+        "min_s": 0.005,
+        "samples_s": [
+          0.005,
+          0.005,
+          0.006
+        ]
+      },
+      "note": "columnar; only the amount column is read for the amount query",
+      "metadata": {
+        "num_row_groups": 1,
+        "num_rows": 950314,
+        "created_by": "parquet-cpp-arrow version 26.0.1",
+        "columns": {
+          "id": {
+            "compression": "ZSTD",
+            "min": 1,
+            "max": 950314
+          },
+          "category": {
+            "compression": "ZSTD",
+            "min": "aptek",
+            "max": "ərzaq"
+          },
+          "store": {
+            "compression": "ZSTD",
+            "min": "Bakı, Nərimanov",
+            "max": "Şəki"
+          },
+          "amount": {
+            "compression": "ZSTD",
+            "min": 0.18,
+            "max": 2180.03
+          },
+          "sold_at": {
+            "compression": "ZSTD",
+            "min": "2026-01-01",
+            "max": "2026-11-28"
+          }
+        }
+      }
+    }
+  ],
+  "sid": "M2026201206"
+}

@@ -1,0 +1,160 @@
+{
+  "method": "pandas-chunksize",
+  "chunk_size": 200000,
+  "rows": 950314,
+  "seconds": 0.911,
+  "rss_baseline_mb": 80.68,
+  "rss_peak_mb": 151.29,
+  "rss_delta_mb": 70.61,
+  "bad_rows": 2840,
+  "bad_pct": 0.2988,
+  "totals": [
+    {
+      "category": "aptek",
+      "store": "Bakı, Nərimanov",
+      "total": 1299117.0099999998,
+      "rows": 39194
+    },
+    {
+      "category": "aptek",
+      "store": "Gəncə",
+      "total": 1298565.9600000002,
+      "rows": 39383
+    },
+    {
+      "category": "aptek",
+      "store": "Sumqayıt",
+      "total": 1320714.5999999999,
+      "rows": 39760
+    },
+    {
+      "category": "aptek",
+      "store": "Şəki",
+      "total": 1319771.34,
+      "rows": 39756
+    },
+    {
+      "category": "geyim",
+      "store": "Bakı, Nərimanov",
+      "total": 1305308.31,
+      "rows": 39656
+    },
+    {
+      "category": "geyim",
+      "store": "Gəncə",
+      "total": 1313045.02,
+      "rows": 39725
+    },
+    {
+      "category": "geyim",
+      "store": "Sumqayıt",
+      "total": 1304798.8699999999,
+      "rows": 39565
+    },
+    {
+      "category": "geyim",
+      "store": "Şəki",
+      "total": 1310934.2399999998,
+      "rows": 39615
+    },
+    {
+      "category": "kitab",
+      "store": "Bakı, Nərimanov",
+      "total": 1314732.32,
+      "rows": 39610
+    },
+    {
+      "category": "kitab",
+      "store": "Gəncə",
+      "total": 1330649.8399999999,
+      "rows": 39729
+    },
+    {
+      "category": "kitab",
+      "store": "Sumqayıt",
+      "total": 1315118.2600000002,
+      "rows": 39551
+    },
+    {
+      "category": "kitab",
+      "store": "Şəki",
+      "total": 1316348.25,
+      "rows": 39544
+    },
+    {
+      "category": "kosmetika",
+      "store": "Bakı, Nərimanov",
+      "total": 1318659.73,
+      "rows": 39644
+    },
+    {
+      "category": "kosmetika",
+      "store": "Gəncə",
+      "total": 1307600.2799999998,
+      "rows": 39800
+    },
+    {
+      "category": "kosmetika",
+      "store": "Sumqayıt",
+      "total": 1313540.51,
+      "rows": 39605
+    },
+    {
+      "category": "kosmetika",
+      "store": "Şəki",
+      "total": 1280020.8900000001,
+      "rows": 39243
+    },
+    {
+      "category": "oyuncaq",
+      "store": "Bakı, Nərimanov",
+      "total": 1309520.3499999999,
+      "rows": 39321
+    },
+    {
+      "category": "oyuncaq",
+      "store": "Gəncə",
+      "total": 1312656.2,
+      "rows": 39817
+    },
+    {
+      "category": "oyuncaq",
+      "store": "Sumqayıt",
+      "total": 1305982.5599999998,
+      "rows": 39258
+    },
+    {
+      "category": "oyuncaq",
+      "store": "Şəki",
+      "total": 1324594.3900000001,
+      "rows": 39856
+    },
+    {
+      "category": "ərzaq",
+      "store": "Bakı, Nərimanov",
+      "total": 1318727.5799999998,
+      "rows": 39847
+    },
+    {
+      "category": "ərzaq",
+      "store": "Gəncə",
+      "total": 1329957.76,
+      "rows": 39642
+    },
+    {
+      "category": "ərzaq",
+      "store": "Sumqayıt",
+      "total": 1308251.0799999998,
+      "rows": 39752
+    },
+    {
+      "category": "ərzaq",
+      "store": "Şəki",
+      "total": 1308128.02,
+      "rows": 39441
+    }
+  ],
+  "grand_total": 31486743.369999997,
+  "sid": "M2026201206",
+  "data_file": "sales_2026201206.csv"
+}

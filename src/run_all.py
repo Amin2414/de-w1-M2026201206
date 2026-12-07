@@ -135,6 +135,12 @@ def main() -> None:
         )
     print(f"\nSummary written to {out}")
 
+    subprocess.run(
+        [sys.executable, str(ROOT / "src" / "make_report.py"), "--id", str(args.id)],
+        check=True,
+        cwd=ROOT,
+    )
+
 
 if __name__ == "__main__":
     main()

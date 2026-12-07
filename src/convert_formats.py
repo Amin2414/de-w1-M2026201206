@@ -85,6 +85,13 @@ def load_table(csv_path: Path) -> pa.Table:
     return table.set_column(index, "amount", amount)
 
 
+def _jsonable(value):
+    """Parquet statistics may be dates/bytes; JSON only needs a readable form."""
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    return str(value)
+
+
 def parquet_metadata(path: Path) -> dict:
     meta = pq.ParquetFile(path).metadata
     columns = {}
@@ -93,10 +100,11 @@ def parquet_metadata(path: Path) -> dict:
         for i in range(group.num_columns):
             column = group.column(i)
             stats = column.statistics
+            has_stats = stats is not None and stats.has_min_max
             columns[column.path_in_schema] = {
                 "compression": column.compression,
-                "min": stats.min if stats and stats.has_min_max else None,
-                "max": stats.max if stats and stats.has_min_max else None,
+                "min": _jsonable(stats.min) if has_stats else None,
+                "max": _jsonable(stats.max) if has_stats else None,
             }
     return {
         "num_row_groups": meta.num_row_groups,

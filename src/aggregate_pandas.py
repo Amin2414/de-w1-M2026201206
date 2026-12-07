@@ -36,11 +36,13 @@ def run(path: Path) -> dict:
             keep_default_na=False,
         ):
             rows += len(chunk)
+            # Count rows that float() cannot parse as-is (comma decimals).
+            raw_numeric = pd.to_numeric(chunk["amount"], errors="coerce")
+            bad_rows += int(raw_numeric.isna().sum())
             numeric = pd.to_numeric(
                 chunk["amount"].str.replace(",", ".", regex=False),
                 errors="coerce",
             )
-            bad_rows += int(numeric.isna().sum())
             chunk = chunk.assign(amount_value=numeric)
             part = chunk.groupby(["category", "store"], observed=True)["amount_value"].sum()
             agg = part if agg is None else agg.add(part, fill_value=0)

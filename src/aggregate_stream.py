@@ -44,6 +44,7 @@ def run(path: Path) -> dict:
     totals: dict[tuple[str, str], float] = defaultdict(float)
     counts: dict[tuple[str, str], int] = defaultdict(int)
     bad_rows = 0
+    bad_total = 0.0
     bad_examples: list[dict] = []
     rows = 0
 
@@ -57,6 +58,7 @@ def run(path: Path) -> dict:
             value, clean = parse_amount(raw_amount)
             if not clean:
                 bad_rows += 1
+                bad_total += value
                 if len(bad_examples) < 5:
                     bad_examples.append({"id": row[0], "raw_amount": raw_amount})
             totals[(category, store)] += value
@@ -74,6 +76,7 @@ def run(path: Path) -> dict:
         "rss_peak_mb": rss.peak_mb,
         "rss_delta_mb": round(rss.peak_mb - baseline, 2),
         "bad_rows": bad_rows,
+        "bad_total": bad_total,
         "bad_pct": round(100 * bad_rows / rows, 4) if rows else 0.0,
         "bad_reason": (
             "amount uses ',' as the decimal separator (e.g. '12,34'); "

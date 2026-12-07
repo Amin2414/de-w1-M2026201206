@@ -13,6 +13,14 @@ DATA_DIR = ROOT / "data"
 RESULTS_DIR = ROOT / "results"
 
 
+def normalize_id(raw: str) -> int:
+    """The generator needs an int; a student ID may look like ``M2026201206``."""
+    digits = "".join(ch for ch in str(raw) if ch.isdigit())
+    if not digits:
+        raise ValueError(f"No digits in student ID: {raw!r}")
+    return int(digits)
+
+
 def data_path(sid: int) -> Path:
     return DATA_DIR / f"sales_{sid}.csv"
 

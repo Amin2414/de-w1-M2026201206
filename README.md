@@ -27,15 +27,22 @@ pip install -r requirements.txt
 
 ```powershell
 cd data
-python ..\..\gen_w1.py <ID>   # gen_w1.py müəllimin verdiyi fayldır
+python ..\..\gen_w1.py 2026201206   # gen_w1.py yalnız rəqəm hissəsini qəbul edir
 cd ..
+```
+
+Tam ID (məs. `M2026201206`) skriptlərə olduğu kimi verilir; rəqəm hissəsi
+fayl adı üçün avtomatik çıxarılır:
+
+```powershell
+python src\run_all.py --id M2026201206
 ```
 
 `gen_w1.py` başqa yerdədirsə, tam yolu verin:
 
 ```powershell
 cd data
-python "D:\Lectures\SQL\Tapşırıq\gen_w1.py" <ID>
+python "D:\Lectures\SQL\Tapşırıq\gen_w1.py" 2026201206
 cd ..
 ```
 
@@ -44,7 +51,7 @@ Generator faylı işə saldığınız qovluğa yazır — ona görə `data/` iç
 ## İşə salma
 
 ```powershell
-python src\run_all.py --id <ID>
+python src\run_all.py --id M2026201206
 ```
 
 Nəticələr `results/` qovluğunda: `stream.json`, `pandas.json`, `duckdb.json`,

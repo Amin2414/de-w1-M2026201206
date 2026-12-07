@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, data_path, read_json, write_json  # noqa: E402
+from common import ROOT, data_path, normalize_id, read_json, write_json  # noqa: E402
 
 STEPS = [
     ("aggregate_stream.py", "stream.json"),
@@ -70,10 +70,10 @@ def compare(stream: dict, pandas_payload: dict, duckdb_payload: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--id", type=int, required=True, help="student ID")
+    ap.add_argument("--id", type=str, required=True, help="student ID (e.g. M2026201206)")
     args = ap.parse_args()
 
-    path = data_path(args.id)
+    path = data_path(normalize_id(args.id))
     if not path.exists():
         sys.exit(
             f"Data file not found: {path}\n"
@@ -83,7 +83,7 @@ def main() -> None:
     for script, _ in STEPS:
         print(f"\n== {script} ==")
         subprocess.run(
-            [sys.executable, str(ROOT / "src" / script), "--id", str(args.id)],
+            [sys.executable, str(ROOT / "src" / script), "--id", args.id],
             check=True,
             cwd=ROOT,
         )
@@ -136,7 +136,7 @@ def main() -> None:
     print(f"\nSummary written to {out}")
 
     subprocess.run(
-        [sys.executable, str(ROOT / "src" / "make_report.py"), "--id", str(args.id)],
+        [sys.executable, str(ROOT / "src" / "make_report.py"), "--id", args.id],
         check=True,
         cwd=ROOT,
     )

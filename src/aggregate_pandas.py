@@ -10,7 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import PeakRSS, data_path, rss_mb, write_json  # noqa: E402
+from common import PeakRSS, data_path, normalize_id, rss_mb, write_json  # noqa: E402
 
 CHUNK_SIZE = 200_000
 DTYPES = {
@@ -91,9 +91,9 @@ def run(path: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--id", type=int, required=True, help="student ID")
+    ap.add_argument("--id", type=str, required=True, help="student ID (e.g. M2026201206)")
     args = ap.parse_args()
-    path = data_path(args.id)
+    path = data_path(normalize_id(args.id))
     if not path.exists():
         sys.exit(f"Data file not found: {path}")
 

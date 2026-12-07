@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, data_path, read_json  # noqa: E402
+from common import ROOT, data_path, normalize_id, read_json  # noqa: E402
 
 
 def num(value: float, digits: int = 2) -> str:
@@ -39,10 +39,11 @@ def find_quoted_line(path: Path, limit: int = 2000) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--id", type=int, required=True, help="student ID")
+    ap.add_argument("--id", type=str, required=True, help="student ID (e.g. M2026201206)")
     args = ap.parse_args()
 
-    sid = args.id
+    sid = normalize_id(args.id)
+    label = args.id
     stream = read_json("stream.json")
     pandas_payload = read_json("pandas.json")
     duckdb_payload = read_json("duckdb.json")
@@ -68,7 +69,7 @@ def main() -> None:
     lines = []
     lines.append("# REPORT.md — Həftə 1: Mühit, formatlar və böyük fayllar\n")
     lines.append(
-        f"**Tələbə ID:** `{sid}` · **Qrup:** M656a · **Tarix:** 2026-12-07  \n"
+        f"**Tələbə ID:** `{label}` · **Qrup:** M656a · **Tarix:** 2026-12-07  \n"
         f"**Data faylı:** `data/{stream['data_file']}` · "
         f"**Sətir sayı:** {num(rows, 0)} · **Ölçü:** {mb(data_mb)} MB\n"
     )
@@ -192,7 +193,7 @@ def main() -> None:
     )
 
     (ROOT / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"REPORT.md written for ID {sid}")
+    print(f"REPORT.md written for ID {label}")
 
 
 if __name__ == "__main__":

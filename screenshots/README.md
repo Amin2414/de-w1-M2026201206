@@ -28,4 +28,9 @@ nəticələri və tələbə **ID-si** görünməlidir.
 | `05_methods.png` | üç metodun nəticələri + `consistency` bloku |
 | `06_git.png` | `git log --oneline` (≥5 commit) |
 
-> Qeyd: ekran görüntüləri əl ilə çəkilir; repoda yalnız şəkillər saxlanılır.
+> Qeyd: `01_env.png` … `06_git.png` şəkilləri artıq bu qovluqdadır. Onları
+> `scripts/run_shots.ps1` skripti real terminal pəncərələrindən avtomatik çəkir
+> (hər pəncərədə `whoami`, `date` və ID başlığı var):
+> ```powershell
+> powershell -NoProfile -ExecutionPolicy Bypass -Command "& '.\scripts\run_shots.ps1'"
+> ```

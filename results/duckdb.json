@@ -1,10 +1,10 @@
 {
   "method": "duckdb-sql",
   "rows": 950314,
-  "seconds": 0.124,
-  "rss_baseline_mb": 45.46,
-  "rss_peak_mb": 99.03,
-  "rss_delta_mb": 53.57,
+  "seconds": 0.116,
+  "rss_baseline_mb": 45.48,
+  "rss_peak_mb": 99.48,
+  "rss_delta_mb": 54.0,
   "bad_rows": 2840,
   "bad_pct": 0.2988,
   "totals": [
@@ -29,13 +29,13 @@
     {
       "category": "aptek",
       "store": "Şəki",
-      "total": 1319771.339999999,
+      "total": 1319771.3399999987,
       "rows": 39756
     },
     {
       "category": "geyim",
       "store": "Bakı, Nərimanov",
-      "total": 1305308.3099999991,
+      "total": 1305308.309999999,
       "rows": 39656
     },
     {
@@ -53,7 +53,7 @@
     {
       "category": "geyim",
       "store": "Şəki",
-      "total": 1310934.2399999988,
+      "total": 1310934.239999999,
       "rows": 39615
     },
     {
@@ -65,25 +65,25 @@
     {
       "category": "kitab",
       "store": "Gəncə",
-      "total": 1330649.8400000022,
+      "total": 1330649.840000002,
       "rows": 39729
     },
     {
       "category": "kitab",
       "store": "Sumqayıt",
-      "total": 1315118.260000002,
+      "total": 1315118.2600000019,
       "rows": 39551
     },
     {
       "category": "kitab",
       "store": "Şəki",
-      "total": 1316348.25,
+      "total": 1316348.2500000002,
       "rows": 39544
     },
     {
       "category": "kosmetika",
       "store": "Bakı, Nərimanov",
-      "total": 1318659.7299999988,
+      "total": 1318659.729999999,
       "rows": 39644
     },
     {
@@ -95,19 +95,19 @@
     {
       "category": "kosmetika",
       "store": "Sumqayıt",
-      "total": 1313540.510000001,
+      "total": 1313540.5100000007,
       "rows": 39605
     },
     {
       "category": "kosmetika",
       "store": "Şəki",
-      "total": 1280020.8900000006,
+      "total": 1280020.8900000004,
       "rows": 39243
     },
     {
       "category": "oyuncaq",
       "store": "Bakı, Nərimanov",
-      "total": 1309520.3499999978,
+      "total": 1309520.349999998,
       "rows": 39321
     },
     {

@@ -9,14 +9,14 @@
 
 | Format | Fayl ölçüsü (MB) | Yazma (s) | Tam oxuma (s) | Yalnız `amount` (s) |
 |---|---:|---:|---:|---:|
-| csv | 38.98 | — (giriş faylı) | 0.042 | 0.097 |
-| jsonl | 92.00 | 3.512 | 1.779 | 1.682 |
-| parquet-snappy | 7.30 | 0.182 | 0.125 | 0.004 |
-| parquet-zstd | 4.50 | 0.194 | 0.040 | 0.005 |
+| csv | 38.98 | — (giriş faylı) | 0.043 | 0.095 |
+| jsonl | 92.00 | 3.433 | 1.792 | 1.697 |
+| parquet-snappy | 7.30 | 0.187 | 0.131 | 0.005 |
+| parquet-zstd | 4.50 | 0.204 | 0.040 | 0.005 |
 
 Hər müddət **3 ölçmənin ortasıdır**. JSON Lines faylı 92.00 MB-dır — CSV-dən **2.36 dəfə böyük**, çünki hər sətirdə sütun adları təkrarlanır. Parquet isə sütunlu və sıxışdırılmış formatdır: **snappy 7.30 MB**, **zstd 4.50 MB** — yəni zstd CSV-dən **8.7 dəfə kiçikdir**.
 
-Yalnız `amount` sütununun oxunması: **parquet-snappy** ən sürətlidir (0.004 s), JSON Lines isə 1.682 s — yəni **420 dəfə yavaş**, çünki JSON-da sütun seçimi mümkün deyil, hər sətir tam parse olunur. Tam oxumada ən sürətli format **parquet-zstd** (0.040 s) oldu.
+Yalnız `amount` sütununun oxunması: **parquet-snappy** ən sürətlidir (0.005 s), JSON Lines isə 1.697 s — yəni **339 dəfə yavaş**, çünki JSON-da sütun seçimi mümkün deyil, hər sətir tam parse olunur. Tam oxumada ən sürətli format **parquet-zstd** (0.040 s) oldu.
 
 **Nəticə:** saxlanma ölçüsü və `amount` sorğusu baxımından ən səmərəli format **Parquet (zstd)**-dir (4.50 MB, 0.005 s). JSON Lines yalnız sətir-sətir ötürmə (streaming) lazım olanda məntiqlidir; analitik sorğular üçün Parquet seçilməlidir.
 
@@ -42,10 +42,10 @@ Generator sətirlərin təxminən 0.3%-də onluq ayırıcını nöqtə əvəzin�
 
 | Metod | Vaxt (s) | Peak RSS (MB) | `tracemalloc` (MB) | `bad_rows` | Ümumi cəm |
 |---|---:|---:|---:|---:|---:|
-| pure-python-stream | 12.073 | 20.20 | 0.08 | 2,840 | 31,486,743.37 |
-| pandas-chunksize | 0.911 | 151.29 | — (C tərəfi) | 2,840 | 31,486,743.37 |
-| duckdb-sql | 0.124 | 99.03 | — (C tərəfi) | 2,840 | 31,486,743.37 |
+| pure-python-stream | 5.722 | 20.26 | 0.08 | 2,840 | 31,486,743.37 |
+| pandas-chunksize | 0.951 | 152.21 | — (C tərəfi) | 2,840 | 31,486,743.37 |
+| duckdb-sql | 0.116 | 99.48 | — (C tərəfi) | 2,840 | 31,486,743.37 |
 
 Üç metodun nəticələri **eynidir**: maksimum mütləq fərq 1.56e-08, maksimum nisbi fərq 1.20e-14. Fərq yalnız `float` toplama sırasından qaynaqlanan yuvarlaqlaşdırma səhvidir; qrupların sayı 24, sətir sayları və `bad_rows` sayları üst-üstə düşür.
 
-Ən sürətli metod **DuckDB**-dir (0.124 s) — o, CSV-ni paralel oxuyur və aqreqasiyanı C++ tərəfdə aparır. Ən az yaddaş istifadə edən **saf Python stream**-dir (RSS 20.20 MB), çünki fayl heç vaxt tam yaddaşa yüklənmir. pandas isə orta yoldadır: sürətli, lakin chunk-lar və DataFrame obyektləri hesabına daha çox yaddaş tələb edir.
+Ən sürətli metod **DuckDB**-dir (0.116 s) — o, CSV-ni paralel oxuyur və aqreqasiyanı C++ tərəfdə aparır. Ən az yaddaş istifadə edən **saf Python stream**-dir (RSS 20.26 MB), çünki fayl heç vaxt tam yaddaşa yüklənmir. pandas isə orta yoldadır: sürətli, lakin chunk-lar və DataFrame obyektləri hesabına daha çox yaddaş tələb edir.

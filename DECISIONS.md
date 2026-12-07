@@ -12,8 +12,8 @@ Hər qərar: **nə seçildi**, **hansı alternativ rədd edildi**, **niyə** —
 - **Səbəb:** tapşırığın 3-cü bəndi məhz pandas-sız, sətir-sətir emal tələb edir; bundan əlavə,
   fayl `data/sales_<ID>.csv` ölçüsündədir və tam yükləmə peak RSS-i xeyli artırır.
   Ölçmə: bax `results/stream.json` → `rss_peak_mb`, `tracemalloc_peak_mb`.
-- **Nəticə:** stream metodu ən az yaddaşla işləyir (RSS **20.20 MB**), lakin ən yavaş
-  metoddur (**12.073 s**). pandas 0.911 s / 151.29 MB, DuckDB 0.124 s / 99.03 MB
+- **Nəticə:** stream metodu ən az yaddaşla işləyir (RSS **20.26 MB**), lakin ən yavaş
+  metoddur (**5.722 s**). pandas 0.951 s / 152.21 MB, DuckDB 0.116 s / 99.48 MB
   (`results/summary.json` → `methods`).
 
 ## 2. Vergüllü `amount` dəyərlərini silmək yox, düzəltmək
@@ -38,7 +38,7 @@ Hər qərar: **nə seçildi**, **hansı alternativ rədd edildi**, **niyə** —
 - **Səbəb:** JSON Lines hər sətri tam parse edir və sütun seçimi (column pruning) mümkün
   deyil; `amount` sorğusu üçün belə bütün sətir oxunur. Parquet isə yalnız `amount`
   sütununu oxuyur. Datamda JSON Lines **92.00 MB**, zstd Parquet **4.50 MB**;
-  `amount` oxuması JSON-da **1.682 s**, zstd Parquet-də **0.005 s**
+  `amount` oxuması JSON-da **1.697 s**, zstd Parquet-də **0.005 s**
   (`results/formats.json` → `file_mb`, `read_full`, `read_amount`).
 - **Nəticə:** `REPORT.md` (a) bəndində öz ölçmələrimlə əsaslandırılıb.
 
@@ -59,5 +59,5 @@ Hər qərar: **nə seçildi**, **hansı alternativ rədd edildi**, **niyə** —
 - **Səbəb:** `tracemalloc` yalnız Python allocator-unu görür; pandas/NumPy və DuckDB
   yaddaşı C/C++ tərəfdədir və ona görə görünmür. Peak RSS isə prosesin bütün yaddaşını
   əks etdirir. Datamda stream metodu üçün `tracemalloc` pik **0.08 MB**, peak RSS isə
-  **20.20 MB** göstərir — fərq məhz ölçmə üsulundadır. Ona görə hər iki rəqəm
+  **20.26 MB** göstərir — fərq məhz ölçmə üsulundadır. Ona görə hər iki rəqəm
   `results/`-də saxlanılır.
